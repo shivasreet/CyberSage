@@ -1,0 +1,638 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSage | Threat Alerts</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #0b1120;
+            color: #e2e8f0;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #0f1726;
+            border-right: 1px solid #1e293b;
+            padding: 25px 18px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+            color: #60d9ff;
+            padding: 10px;
+            margin-bottom: 35px;
+        }
+
+        .menu-label {
+            color: #64748b;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 20px 10px 12px;
+        }
+
+        .menu-item {
+            display: block;
+            text-decoration: none;
+            color: #94a3b8;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            transition: 0.2s;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background: #172b40;
+            color: #60d9ff;
+        }
+
+        .sidebar-footer {
+            margin-top: 35px;
+            padding: 15px;
+            background: #131f30;
+            border: 1px solid #233249;
+            border-radius: 10px;
+        }
+
+        .sidebar-footer p {
+            font-size: 12px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .online {
+            color: #34d399;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        /* MAIN */
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .topbar p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .system-badge {
+            padding: 10px 14px;
+            border: 1px solid #1e3a56;
+            background: #102439;
+            border-radius: 8px;
+            color: #60d9ff;
+            font-size: 13px;
+        }
+
+        /* SUMMARY CARDS */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .metric-card {
+            background: #111b2b;
+            border: 1px solid #202f43;
+            padding: 20px;
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+
+        .metric-card:hover {
+            border-color: #31506e;
+            transform: translateY(-2px);
+        }
+
+        .metric-title {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .metric-note {
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .red { color: #fb7185; }
+        .orange { color: #fbbf24; }
+        .cyan { color: #60d9ff; }
+        .green { color: #34d399; }
+
+        /* PANEL */
+        .panel {
+            background: #111b2b;
+            border: 1px solid #202f43;
+            border-radius: 12px;
+            padding: 23px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .panel-header h2 {
+            font-size: 16px;
+        }
+
+        .panel-header span {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            text-align: left;
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 500;
+            padding: 15px 12px;
+            border-bottom: 1px solid #243247;
+        }
+
+        td {
+            padding: 17px 12px;
+            font-size: 13px;
+            color: #cbd5e1;
+            border-bottom: 1px solid #1c293b;
+        }
+
+        tbody tr:hover {
+            background: #142033;
+        }
+
+        .empty-row {
+            text-align: center;
+            padding: 35px;
+            color: #64748b;
+        }
+
+        /* IP LINK */
+        .ip-link {
+            color: #60d9ff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .ip-link:hover {
+            text-decoration: underline;
+        }
+
+        /* BADGES */
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .critical {
+            background: #3b1824;
+            color: #fb7185;
+        }
+
+        .high {
+            background: #392719;
+            color: #fbbf24;
+        }
+
+        .medium {
+            background: #352f1b;
+            color: #fde047;
+        }
+
+        .low {
+            background: #123126;
+            color: #34d399;
+        }
+
+        /* FILTERS */
+        .filters {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .filter-control {
+            width: 100%;
+            padding: 12px 14px;
+            background: #0b1120;
+            color: #cbd5e1;
+            border: 1px solid #243247;
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .filter-control:focus {
+            border-color: #60d9ff;
+        }
+
+        .filter-summary {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .filter-empty {
+            display: none;
+        }
+
+        /* ALERT DETAILS */
+        .alert-description {
+            background: #0b1120;
+            border: 1px solid #243247;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 22px;
+        }
+
+        .alert-description h3 {
+            color: #60d9ff;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .alert-description p {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #526176;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1150px) {
+            .metrics {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 850px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .main {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main {
+                padding: 16px;
+            }
+
+            .metrics,
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">🛡 CyberSage</div>
+
+        <div class="menu-label">Security</div>
+
+        <a href="{{ url_for('dashboard') }}" class="menu-item">▦ Overview</a>
+        <a href="{{ url_for('threat_alerts') }}" class="menu-item active">◉ Threat Alerts</a>
+        <a href="{{ url_for('threat_severity') }}" class="menu-item">▥ Threat Severity</a>
+        <a href="{{ url_for('ip_investigations') }}" class="menu-item">⌕ IP Investigations</a>
+        <a href="{{ url_for('ip_risk') }}" class="menu-item">▣ IP Risk Assessment</a>
+        <a href="{{ url_for('recommendations') }}" class="menu-item">🛡 Security Recommendations</a>
+
+        <div class="menu-label">Analysis</div>
+
+        <a href="{{ url_for('security_logs') }}" class="menu-item">▤ Security Logs</a>
+        <a href="{{ url_for('activity_timeline') }}" class="menu-item">◷ Activity Timeline</a>
+        <a href="{{ url_for('login_analytics') }}" class="menu-item">▥ Login Analytics</a>
+
+        <div class="menu-label">System</div>
+
+        <a href="{{ url_for('upload') }}" class="menu-item">⬆ Upload Logs</a>
+
+        <div class="sidebar-footer">
+            <p>CyberSage Security Engine</p>
+            <div class="online">● Application Running</div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Threat Alerts</h1>
+                <p>Detected suspicious activity and security threats.</p>
+            </div>
+
+            <div class="system-badge">
+                🚨 Threat Detection Engine
+            </div>
+        </header>
+
+        <!-- SUMMARY METRICS -->
+        <section class="metrics">
+
+            <div class="metric-card">
+                <div class="metric-title">Total Alerts</div>
+                <div class="metric-value red">{{ total_alerts|default(0) }}</div>
+                <div class="metric-note">Generated security alerts</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">Critical Alerts</div>
+                <div class="metric-value red">{{ critical_alerts|default(0) }}</div>
+                <div class="metric-note">Immediate attention required</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">High Severity</div>
+                <div class="metric-value orange">{{ high_alerts|default(0) }}</div>
+                <div class="metric-note">Serious security threats</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">IPs with Alerts</div>
+                <div class="metric-value cyan">{{ suspicious_ips|default(0) }}</div>
+                <div class="metric-note">Unique suspicious IP addresses</div>
+            </div>
+
+        </section>
+
+        <!-- ALERT INFORMATION -->
+        <section class="panel">
+
+            <div class="panel-header">
+                <h2>Alert Monitoring</h2>
+                <span>Security Detection Results</span>
+            </div>
+
+            <div class="alert-description">
+                <h3>🚨 Detection Summary</h3>
+                <p>
+                    CyberSage identifies suspicious login activity, repeated
+                    failed authentication attempts and potential brute-force
+                    attacks. Review the alerts below and investigate suspicious
+                    IP addresses for further analysis.
+                </p>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="filters">
+
+                <input type="text"
+                       id="alertSearch"
+                       class="filter-control"
+                       placeholder="Search IP address or threat...">
+
+                <select id="severityFilter" class="filter-control">
+                    <option value="all">All Severity Levels</option>
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+
+            </div>
+
+            <p class="filter-summary" id="filterSummary">
+                Showing all alerts
+            </p>
+
+            <!-- ALERT TABLE -->
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>IP ADDRESS</th>
+                        <th>THREAT DESCRIPTION</th>
+                        <th>FAILED ATTEMPTS</th>
+                        <th>SEVERITY</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% if alerts %}
+
+                        {% for alert in alerts %}
+
+                        <tr class="alert-row"
+                            data-ip="{{ alert.ip_address|lower }}"
+                            data-threat="{{ alert.threat|default(alert.message|default(alert.description|default('Suspicious activity')))|lower }}"
+                            data-severity="{{ alert.severity|default('low')|lower }}">
+
+                            <td>
+                                <a href="{{ url_for('investigation', ip=alert.ip_address) }}"
+                                   class="ip-link">
+                                    {{ alert.ip_address }}
+                                </a>
+                            </td>
+
+                            <td>
+                                {{ alert.threat|default(alert.message|default(alert.description|default('Suspicious activity'))) }}
+                            </td>
+
+                            <td>{{ alert.failed_attempts|default(0) }}</td>
+
+                            <td>
+                                <span class="badge
+                                    {% if alert.severity == 'Critical' %}
+                                        critical
+                                    {% elif alert.severity == 'High' %}
+                                        high
+                                    {% elif alert.severity == 'Medium' %}
+                                        medium
+                                    {% else %}
+                                        low
+                                    {% endif %}">
+                                    {{ alert.severity|default('Unknown') }}
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+                            <td colspan="4" class="empty-row">
+                                {% if total_events|default(0) > 0 %}
+                                    No threats detected in the analyzed logs.
+                                {% else %}
+                                    Upload security logs to begin threat detection.
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                    {% endif %}
+
+                    <tr id="filterEmptyRow" class="filter-empty">
+                        <td colspan="4" class="empty-row">
+                            No alerts match your selected filters.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            CyberSage · Threat Detection & Alert Monitoring
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const search = document.getElementById("alertSearch");
+    const severityFilter = document.getElementById("severityFilter");
+    const summary = document.getElementById("filterSummary");
+    const emptyRow = document.getElementById("filterEmptyRow");
+    const rows = document.querySelectorAll(".alert-row");
+
+    function applyFilters() {
+
+        const query = search.value.trim().toLowerCase();
+        const severity = severityFilter.value;
+
+        let shown = 0;
+
+        rows.forEach(function (row) {
+
+            const ip = row.dataset.ip || "";
+            const threat = row.dataset.threat || "";
+            const rowSeverity = row.dataset.severity || "";
+
+            const matchesSearch =
+                ip.includes(query) || threat.includes(query);
+
+            const matchesSeverity =
+                severity === "all" || rowSeverity === severity;
+
+            const visible = matchesSearch && matchesSeverity;
+
+            row.style.display = visible ? "" : "none";
+
+            if (visible) {
+                shown++;
+            }
+
+        });
+
+        if (emptyRow) {
+            emptyRow.style.display =
+                rows.length > 0 && shown === 0 ? "" : "none";
+        }
+
+        if (summary) {
+            summary.textContent =
+                "Showing " + shown + " of " + rows.length + " alerts";
+        }
+
+    }
+
+    if (search && severityFilter) {
+        search.addEventListener("input", applyFilters);
+        severityFilter.addEventListener("change", applyFilters);
+        applyFilters();
+    }
+
+});
+</script>
+
+</body>
+</html>

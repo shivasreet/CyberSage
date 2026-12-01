@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSage | Security Logs</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #0b1120;
+            color: #e5e7eb;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background: #111827;
+            padding: 25px 18px;
+            border-right: 1px solid #1f2937;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #38bdf8;
+            margin-bottom: 35px;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .nav-title {
+            color: #64748b;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin: 25px 10px 12px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 12px 14px;
+            margin-bottom: 6px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #1e293b;
+            color: white;
+        }
+
+        .nav-link.active {
+            background: #172b45;
+            color: #38bdf8;
+            border-left: 3px solid #38bdf8;
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 35px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .status {
+            padding: 9px 14px;
+            border-radius: 20px;
+            background: #132b25;
+            color: #34d399;
+            border: 1px solid #166534;
+            font-size: 12px;
+        }
+
+        /* CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .card-label {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .card-value {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .card-description {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 9px;
+        }
+
+        .blue { color: #38bdf8; }
+        .red { color: #f87171; }
+        .green { color: #34d399; }
+        .orange { color: #fb923c; }
+
+        /* PANEL */
+        .panel {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 25px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .panel-header h2 {
+            font-size: 18px;
+        }
+
+        .panel-header p {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        /* FILTERS */
+        .filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .search-box,
+        .filter-select {
+            padding: 10px 14px;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #0b1120;
+            color: white;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .search-box {
+            width: 240px;
+        }
+
+        .filter-select {
+            min-width: 150px;
+        }
+
+        .search-box:focus,
+        .filter-select:focus {
+            border-color: #38bdf8;
+        }
+
+        /* TABLE */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px;
+            color: #64748b;
+            font-size: 12px;
+            border-bottom: 1px solid #273449;
+        }
+
+        td {
+            padding: 15px 14px;
+            border-bottom: 1px solid #1f2937;
+            font-size: 13px;
+        }
+
+        tr:hover {
+            background: #172033;
+        }
+
+        .ip-address {
+            font-family: Consolas, monospace;
+            color: #38bdf8;
+        }
+
+        .success-badge,
+        .failed-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .success-badge {
+            background: #143629;
+            color: #34d399;
+        }
+
+        .failed-badge {
+            background: #451b22;
+            color: #f87171;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 20px;
+            color: #64748b;
+        }
+
+        .empty-state h3 {
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #475569;
+            font-size: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 190px;
+                padding: 18px 10px;
+            }
+
+            .main {
+                margin-left: 190px;
+                width: calc(100% - 190px);
+                padding: 20px 12px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">Cyber<span>Sage</span></div>
+
+        <p class="nav-title">MAIN MENU</p>
+
+        <a href="{{ url_for('dashboard') }}" class="nav-link">Overview</a>
+        <a href="{{ url_for('threat_alerts') }}" class="nav-link">Threat Alerts</a>
+        <a href="{{ url_for('threat_severity') }}" class="nav-link">Threat Severity</a>
+        <a href="{{ url_for('ip_investigations') }}" class="nav-link">IP Investigations</a>
+        <a href="{{ url_for('ip_risk') }}" class="nav-link">IP Risk Assessment</a>
+        <a href="{{ url_for('recommendations') }}" class="nav-link">Recommendations</a>
+        <a href="{{ url_for('security_logs') }}" class="nav-link active">Security Logs</a>
+        <a href="{{ url_for('activity_timeline') }}" class="nav-link">Activity Timeline</a>
+        <a href="{{ url_for('login_analytics') }}" class="nav-link">Login Analytics</a>
+
+        <p class="nav-title">SYSTEM</p>
+        <a href="{{ url_for('upload') }}" class="nav-link">Upload Logs</a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <div class="header">
+            <div>
+                <h1>Security Logs</h1>
+                <p>Review and filter authentication events from your uploaded security dataset.</p>
+            </div>
+
+            <div class="status">● Log Analyzer Active</div>
+        </div>
+
+        <!-- SUMMARY CARDS -->
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-label">Total Log Records</div>
+                <div class="card-value blue">{{ security_logs|length }}</div>
+                <div class="card-description">Records analyzed</div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">Successful Logins</div>
+                <div class="card-value green">
+                    {{ security_logs|selectattr('status', 'equalto', 'success')|list|length }}
+                </div>
+                <div class="card-description">Authentication succeeded</div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">Failed Logins</div>
+                <div class="card-value red">
+                    {{ security_logs|selectattr('status', 'equalto', 'failed')|list|length }}
+                </div>
+                <div class="card-description">Authentication failures</div>
+            </div>
+
+        </div>
+
+        <!-- LOG TABLE -->
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Authentication Event Records</h2>
+                    <p>Search IP addresses and filter authentication status.</p>
+                </div>
+
+                <div class="filters">
+                    <input type="text"
+                           id="searchInput"
+                           class="search-box"
+                           placeholder="Search IP address...">
+
+                    <select id="statusFilter" class="filter-select">
+                        <option value="all">All statuses</option>
+                        <option value="success">Success</option>
+                        <option value="failed">Failed</option>
+                    </select>
+                </div>
+
+            </div>
+
+            {% if security_logs %}
+
+            <div class="table-container">
+
+                <table id="logsTable">
+
+                    <thead>
+                        <tr>
+                            <th>IP ADDRESS</th>
+                            <th>LOGIN STATUS</th>
+                            <th>EVENT TYPE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for log in security_logs %}
+
+                        <tr>
+                            <td class="ip-address">{{ log.ip_address }}</td>
+
+                            <td>
+                                {% if log.status|lower == 'success' %}
+                                    <span class="success-badge">SUCCESS</span>
+                                {% else %}
+                                    <span class="failed-badge">FAILED</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if log.status|lower == 'success' %}
+                                    Successful Authentication
+                                {% else %}
+                                    Failed Authentication
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+                <h3>No Security Logs Available</h3>
+                <p>Upload a CSV file and analyze it to display security events here.</p>
+            </div>
+
+            {% endif %}
+
+        </section>
+
+        <div class="footer">
+            CyberSage Security Analytics · Security Logs
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const statusFilter = document.getElementById("statusFilter");
+    const logsTable = document.getElementById("logsTable");
+
+    function filterLogs() {
+        if (!logsTable) return;
+
+        const rows = logsTable.querySelectorAll("tbody tr");
+        const searchValue = searchInput.value.toLowerCase();
+        const statusValue = statusFilter.value.toLowerCase();
+
+        rows.forEach(function(row) {
+            const ipAddress = row.cells[0].textContent.toLowerCase();
+            const status = row.cells[1].textContent.toLowerCase();
+
+            const matchesIP = ipAddress.includes(searchValue);
+            const matchesStatus = statusValue === "all" || status.includes(statusValue);
+
+            row.style.display = matchesIP && matchesStatus ? "" : "none";
+        });
+    }
+
+    searchInput.addEventListener("input", filterLogs);
+    statusFilter.addEventListener("change", filterLogs);
+</script>
+
+</body>
+</html>

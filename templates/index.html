@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSage | Security Intelligence</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b1120;
+            color: #e5edf7;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 8%;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #62d9ff;
+            letter-spacing: 1px;
+        }
+
+        .nav-status {
+            color: #7f91a8;
+            font-size: 14px;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 8%;
+            gap: 50px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .tag {
+            display: inline-block;
+            border: 1px solid #164e63;
+            color: #62d9ff;
+            background: #0e2637;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            line-height: 1.15;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #62d9ff;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #0ea5e9;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #0284c7;
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            width: 380px;
+            height: 380px;
+            border: 1px solid #1e3a56;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(circle, #102b46 0%, #0b1120 70%);
+            box-shadow: 0 0 60px rgba(14, 165, 233, 0.08);
+        }
+
+        .shield {
+            font-size: 120px;
+            color: #38bdf8;
+            filter: drop-shadow(0 0 25px rgba(56, 189, 248, 0.4));
+        }
+
+        .feature-section {
+            padding: 60px 8%;
+            background: #0f1726;
+        }
+
+        .feature-section h2 {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: #141f30;
+            border: 1px solid #233249;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .feature-card h3 {
+            color: #62d9ff;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            border-top: 1px solid #1e293b;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-visual {
+                width: 280px;
+                height: 280px;
+            }
+
+            .shield {
+                font-size: 90px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🛡 CyberSage</div>
+        <div class="nav-status">Security Intelligence Platform</div>
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+            <div class="tag">AI-Powered Security Analysis</div>
+
+            <h1>Detect Threats.<br>
+                <span>Understand Risks.</span>
+            </h1>
+
+            <p>
+                CyberSage analyzes security logs, identifies suspicious activities,
+                correlates security events, and generates intelligent threat
+                investigations to help users understand potential cyber threats.
+            </p>
+            <a href="/upload" class="button">Explore CyberSage →</a>
+        </div>
+
+        <div class="hero-visual">
+            <div class="shield">🛡</div>
+        </div>
+
+    </section>
+
+    <section class="feature-section">
+
+        <h2>Security Intelligence Capabilities</h2>
+
+        <div class="features">
+
+            <div class="feature-card">
+                <h3>Threat Detection</h3>
+                <p>
+                    Detect suspicious login attempts, brute-force activity,
+                    and unusual security patterns in system logs.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>IP Investigation</h3>
+                <p>
+                    Correlate security alerts by IP address and analyze
+                    suspicious activities from a single investigation view.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Risk Assessment</h3>
+                <p>
+                    Evaluate security events based on their severity
+                    and prioritize suspicious activities for investigation.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        CyberSage · AI-Powered Security Log Analysis & Threat Investigation
+    </footer>
+
+</body>
+</html>

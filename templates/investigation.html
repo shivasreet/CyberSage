@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSage | IP Investigation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #0b1120;
+            color: #e5e7eb;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #f8fafc;
+        }
+
+        .header p {
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #ffffff;
+            background: #1e293b;
+            padding: 12px 18px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+        }
+
+        .back-btn:hover {
+            background: #334155;
+        }
+
+        .error-box {
+            background: #3b1720;
+            border: 1px solid #ef4444;
+            color: #fecaca;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .ip-header {
+            background: #131c2e;
+            border: 1px solid #25344d;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .ip-header h2 {
+            color: #60d9ff;
+            font-size: 25px;
+            margin-bottom: 12px;
+            word-break: break-word;
+        }
+
+        .ip-header p {
+            color: #94a3b8;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: #131c2e;
+            border: 1px solid #25344d;
+            padding: 22px;
+            border-radius: 12px;
+        }
+
+        .card h3 {
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .card .value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #f8fafc;
+        }
+
+        .risk-card .value {
+            color: #f87171;
+        }
+
+        .risk-bar-container {
+            width: 100%;
+            height: 10px;
+            background: #263449;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .risk-bar {
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        .critical {
+            background: #ef4444;
+        }
+
+        .high {
+            background: #f97316;
+        }
+
+        .medium {
+            background: #eab308;
+        }
+
+        .low {
+            background: #22c55e;
+        }
+
+        .section {
+            background: #131c2e;
+            border: 1px solid #25344d;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .section h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #f8fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .badge-critical {
+            background: #451a20;
+            color: #fca5a5;
+        }
+
+        .badge-high {
+            background: #442516;
+            color: #fdba74;
+        }
+
+        .badge-medium {
+            background: #443715;
+            color: #fde047;
+        }
+
+        .badge-low {
+            background: #153a2b;
+            color: #86efac;
+        }
+
+        .indicator {
+            padding: 16px;
+            background: #1b273a;
+            border-left: 4px solid #ef4444;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .indicator h3 {
+            font-size: 15px;
+            margin-bottom: 7px;
+            color: #fca5a5;
+        }
+
+        .indicator p {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .recommendation {
+            padding: 14px 16px;
+            background: #1b273a;
+            border-radius: 8px;
+            border: 1px solid #2b3a50;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .log-table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 400px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 14px;
+            border-bottom: 1px solid #263449;
+        }
+
+        th {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        td {
+            color: #e2e8f0;
+        }
+
+        .success {
+            color: #4ade80;
+            font-weight: 600;
+        }
+
+        .failed {
+            color: #f87171;
+            font-weight: 600;
+        }
+
+        .empty-message {
+            color: #94a3b8;
+            padding: 15px 0;
+        }
+
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .card .value {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <div>
+            <h1>IP Investigation</h1>
+            <p>Detailed security analysis of a selected IP address</p>
+        </div>
+
+        <a href="javascript:history.back()" class="back-btn">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Error message -->
+    {% if error %}
+        <div class="error-box">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    {% if ip_report %}
+
+    <!-- IP Information -->
+    <div class="ip-header">
+        <h2>{{ ip_address }}</h2>
+        <p>Security investigation report for this IP address</p>
+        <br>
+
+        <span class="badge badge-{{ ip_report.risk_level|lower }}">
+            {{ ip_report.risk_level }} Risk
+        </span>
+    </div>
+
+    <!-- Statistics -->
+    <div class="cards">
+
+        <div class="card">
+            <h3>Failed Logins</h3>
+            <div class="value">{{ failed_attempts }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Successful Logins</h3>
+            <div class="value">{{ successful_attempts }}</div>
+        </div>
+
+        <div class="card risk-card">
+            <h3>Risk Score</h3>
+            <div class="value">{{ ip_report.risk_score }}/100</div>
+
+            <div class="risk-bar-container">
+                <div
+                    class="risk-bar {{ ip_report.risk_level|lower }}"
+                    style="width: {{ ip_report.risk_score }}%;">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Risk Level</h3>
+            <div class="value">{{ ip_report.risk_level }}</div>
+        </div>
+
+    </div>
+
+    <!-- Threat Indicators -->
+    <div class="section">
+        <h2>Threat Indicators</h2>
+
+        {% if failed_attempts >= 5 %}
+            <div class="indicator">
+                <h3>Repeated Failed Login Attempts</h3>
+                <p>
+                    This IP address has recorded {{ failed_attempts }}
+                    failed login attempts, which may indicate
+                    brute-force activity.
+                </p>
+            </div>
+        {% endif %}
+
+        {% if successful_attempts > 0 and failed_attempts >= 3 %}
+            <div class="indicator">
+                <h3>Successful Login After Repeated Failures</h3>
+                <p>
+                    A successful login was recorded alongside repeated
+                    failures. Review whether the login was legitimate.
+                </p>
+            </div>
+        {% endif %}
+
+        {% if ip_alerts %}
+            {% for alert in ip_alerts %}
+                <div class="indicator">
+                    <h3>{{ alert.severity }} Alert</h3>
+                    <p>{{ alert.message }}</p>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if failed_attempts < 5 and not ip_alerts %}
+            <p class="empty-message">
+                No major threat indicators were identified for this IP.
+            </p>
+        {% endif %}
+    </div>
+
+    <!-- Security Recommendations -->
+    <div class="section">
+        <h2>Security Recommendations</h2>
+
+        {% for recommendation in recommendations %}
+            <div class="recommendation">
+                {{ loop.index }}. {{ recommendation }}
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Login Activity -->
+    <div class="section">
+        <h2>Login Activity</h2>
+
+        {% if ip_logs %}
+            <div class="log-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>IP Address</th>
+                            <th>Login Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for log in ip_logs %}
+                            <tr>
+                                <td>{{ log.ip_address }}</td>
+
+                                <td class="{{ log.status }}">
+                                    {{ log.status|upper }}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="empty-message">No login records found.</p>
+        {% endif %}
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

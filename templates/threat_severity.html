@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSage | Threat Severity</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #0b1120;
+            color: #e2e8f0;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background: #111827;
+            border-right: 1px solid #1e293b;
+            padding: 25px 15px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #38bdf8;
+            margin-bottom: 8px;
+            padding-left: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 12px;
+            padding-left: 10px;
+            margin-bottom: 30px;
+        }
+
+        .nav-title {
+            color: #64748b;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 10px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 12px;
+            margin: 4px 0;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.2s;
+            font-size: 14px;
+        }
+
+        .nav-link:hover {
+            background: #1e293b;
+            color: #ffffff;
+        }
+
+        .nav-link.active {
+            background: #1e3a5f;
+            color: #38bdf8;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 35px;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* SUMMARY CARDS */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #1e293b;
+            padding: 22px;
+            border-radius: 14px;
+        }
+
+        .card-label {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .card-value {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .critical {
+            color: #f87171;
+        }
+
+        .high {
+            color: #fb923c;
+        }
+
+        .medium {
+            color: #facc15;
+        }
+
+        .low {
+            color: #4ade80;
+        }
+
+        .card-description {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        /* CONTENT BOXES */
+        .content-box {
+            background: #111827;
+            border: 1px solid #1e293b;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .content-box h2 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        /* SEVERITY BARS */
+        .severity-item {
+            margin-bottom: 25px;
+        }
+
+        .severity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+
+        .severity-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .severity-info {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .progress-track {
+            height: 12px;
+            background: #1e293b;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 20px;
+            transition: width 0.6s ease;
+        }
+
+        .critical-bar {
+            background: #ef4444;
+        }
+
+        .high-bar {
+            background: #f97316;
+        }
+
+        .medium-bar {
+            background: #eab308;
+        }
+
+        .low-bar {
+            background: #22c55e;
+        }
+
+        /* SEVERITY EXPLANATION */
+        .severity-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .severity-detail {
+            background: #0b1120;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .severity-detail h3 {
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .severity-detail p {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .severity-tag {
+            display: inline-block;
+            font-size: 11px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .tag-critical {
+            color: #fca5a5;
+            background: #451a1a;
+        }
+
+        .tag-high {
+            color: #fdba74;
+            background: #431f0c;
+        }
+
+        .tag-medium {
+            color: #fde047;
+            background: #422d08;
+        }
+
+        .tag-low {
+            color: #86efac;
+            background: #12351f;
+        }
+
+        .empty-state {
+            padding: 30px;
+            text-align: center;
+            color: #94a3b8;
+            background: #0b1120;
+            border-radius: 10px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1100px) {
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 750px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main {
+                margin-left: 200px;
+                width: calc(100% - 200px);
+                padding: 20px;
+            }
+
+            .severity-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .card-value {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">CyberSage</div>
+        <div class="subtitle">Security Intelligence Platform</div>
+
+        <div class="nav-title">Main Menu</div>
+
+        <a href="{{ url_for('dashboard') }}" class="nav-link">Overview</a>
+        <a href="{{ url_for('threat_alerts') }}" class="nav-link">Threat Alerts</a>
+        <a href="{{ url_for('threat_severity') }}" class="nav-link active">Threat Severity</a>
+        <a href="{{ url_for('ip_investigations') }}" class="nav-link">IP Investigations</a>
+        <a href="{{ url_for('ip_risk') }}" class="nav-link">IP Risk Assessment</a>
+        <a href="{{ url_for('recommendations') }}" class="nav-link">Recommendations</a>
+        <a href="{{ url_for('security_logs') }}" class="nav-link">Security Logs</a>
+        <a href="{{ url_for('activity_timeline') }}" class="nav-link">Activity Timeline</a>
+        <a href="{{ url_for('login_analytics') }}" class="nav-link">Login Analytics</a>
+
+        <div class="nav-title">Data</div>
+        <a href="{{ url_for('upload') }}" class="nav-link">Upload Logs</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <div class="header">
+            <h1>Threat Severity Analysis</h1>
+            <p>Understand the severity distribution of security threats detected in your uploaded logs.</p>
+        </div>
+
+        <!-- SEVERITY SUMMARY CARDS -->
+        <div class="summary-grid">
+
+            <div class="card">
+                <div class="card-label">Critical Threats</div>
+                <div class="card-value critical">{{ severity_counts.get('Critical', 0) }}</div>
+                <div class="card-description">Immediate attention required</div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">High Severity</div>
+                <div class="card-value high">{{ severity_counts.get('High', 0) }}</div>
+                <div class="card-description">Requires prompt investigation</div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">Medium Severity</div>
+                <div class="card-value medium">{{ severity_counts.get('Medium', 0) }}</div>
+                <div class="card-description">Review recommended</div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">Low Severity</div>
+                <div class="card-value low">{{ severity_counts.get('Low', 0) }}</div>
+                <div class="card-description">Monitor activity</div>
+            </div>
+
+        </div>
+
+        <!-- SEVERITY DISTRIBUTION -->
+        <div class="content-box">
+            <h2>Threat Distribution</h2>
+            <p class="section-description">
+                Visual representation of alerts across different severity levels.
+            </p>
+
+            {% if total_alerts > 0 %}
+
+                {% set critical_count = severity_counts.get('Critical', 0) %}
+                {% set high_count = severity_counts.get('High', 0) %}
+                {% set medium_count = severity_counts.get('Medium', 0) %}
+                {% set low_count = severity_counts.get('Low', 0) %}
+
+                {% set critical_percent = (critical_count / total_alerts * 100) | round(1) %}
+                {% set high_percent = (high_count / total_alerts * 100) | round(1) %}
+                {% set medium_percent = (medium_count / total_alerts * 100) | round(1) %}
+                {% set low_percent = (low_count / total_alerts * 100) | round(1) %}
+
+                <div class="severity-item">
+                    <div class="severity-header">
+                        <span class="severity-name critical">Critical</span>
+                        <span class="severity-info">{{ critical_count }} alerts ({{ critical_percent }}%)</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill critical-bar" data-width="{{ critical_percent }}"></div>
+                    </div>
+                </div>
+
+                <div class="severity-item">
+                    <div class="severity-header">
+                        <span class="severity-name high">High</span>
+                        <span class="severity-info">{{ high_count }} alerts ({{ high_percent }}%)</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill high-bar" data-width="{{ high_percent }}"></div>
+                    </div>
+                </div>
+
+                <div class="severity-item">
+                    <div class="severity-header">
+                        <span class="severity-name medium">Medium</span>
+                        <span class="severity-info">{{ medium_count }} alerts ({{ medium_percent }}%)</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill medium-bar" data-width="{{ medium_percent }}"></div>
+                    </div>
+                </div>
+
+                <div class="severity-item">
+                    <div class="severity-header">
+                        <span class="severity-name low">Low</span>
+                        <span class="severity-info">{{ low_count }} alerts ({{ low_percent }}%)</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill low-bar" data-width="{{ low_percent }}"></div>
+                    </div>
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    No threat alerts available. Upload a security log file to begin analysis.
+                </div>
+
+            {% endif %}
+        </div>
+
+        <!-- SEVERITY EXPLANATION -->
+        <div class="content-box">
+            <h2>Severity Classification</h2>
+            <p class="section-description">
+                Understand what each threat level means and how to prioritize your response.
+            </p>
+
+            <div class="severity-grid">
+
+                <div class="severity-detail">
+                    <span class="severity-tag tag-critical">CRITICAL</span>
+                    <h3 class="critical">Immediate Action</h3>
+                    <p>
+                        Critical threats indicate potentially serious security incidents.
+                        Investigate immediately and take appropriate containment measures.
+                    </p>
+                </div>
+
+                <div class="severity-detail">
+                    <span class="severity-tag tag-high">HIGH</span>
+                    <h3 class="high">Urgent Investigation</h3>
+                    <p>
+                        High severity alerts may indicate brute-force attempts or
+                        suspicious login patterns. Investigate these as soon as possible.
+                    </p>
+                </div>
+
+                <div class="severity-detail">
+                    <span class="severity-tag tag-medium">MEDIUM</span>
+                    <h3 class="medium">Review and Monitor</h3>
+                    <p>
+                        Medium severity events may represent unusual activity.
+                        Review the affected IP addresses and monitor for repeated patterns.
+                    </p>
+                </div>
+
+                <div class="severity-detail">
+                    <span class="severity-tag tag-low">LOW</span>
+                    <h3 class="low">Routine Monitoring</h3>
+                    <p>
+                        Low severity events represent relatively low-risk activity.
+                        Continue monitoring for any changes or unusual behavior.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- PROGRESS BAR SCRIPT -->
+<script>
+    document.querySelectorAll(".progress-fill").forEach(bar => {
+        const percentage = parseFloat(bar.dataset.width) || 0;
+
+        bar.style.width = Math.min(100, Math.max(0, percentage)) + "%";
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSage | IP Risk Assessment</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #0b1120;
+            color: #e5e7eb;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background: #111827;
+            padding: 25px 18px;
+            border-right: 1px solid #1f2937;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #38bdf8;
+            margin-bottom: 35px;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .nav-title {
+            color: #64748b;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin: 25px 10px 12px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 12px 14px;
+            margin-bottom: 6px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #1e293b;
+            color: white;
+        }
+
+        .nav-link.active {
+            background: #172b45;
+            color: #38bdf8;
+            border-left: 3px solid #38bdf8;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 35px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .status {
+            padding: 9px 14px;
+            border-radius: 20px;
+            background: #132b25;
+            color: #34d399;
+            border: 1px solid #166534;
+            font-size: 12px;
+        }
+
+        /* SUMMARY CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .card-label {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .card-value {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .card-description {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 9px;
+        }
+
+        .blue { color: #38bdf8; }
+        .red { color: #f87171; }
+        .orange { color: #fb923c; }
+        .green { color: #34d399; }
+        .yellow { color: #facc15; }
+
+        /* CONTENT PANEL */
+        .panel {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 25px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .panel-header h2 {
+            font-size: 18px;
+        }
+
+        .panel-header p {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .search-box {
+            padding: 10px 14px;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #0b1120;
+            color: white;
+            outline: none;
+            width: 240px;
+        }
+
+        .search-box:focus {
+            border-color: #38bdf8;
+        }
+
+        /* TABLE */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 600;
+            border-bottom: 1px solid #273449;
+        }
+
+        td {
+            padding: 16px 14px;
+            border-bottom: 1px solid #1f2937;
+            font-size: 13px;
+        }
+
+        tr:hover {
+            background: #172033;
+        }
+
+        .ip-address {
+            font-family: Consolas, monospace;
+            color: #38bdf8;
+        }
+
+        .badge {
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .critical {
+            background: #451b22;
+            color: #f87171;
+        }
+
+        .high {
+            background: #452817;
+            color: #fb923c;
+        }
+
+        .medium {
+            background: #443a17;
+            color: #facc15;
+        }
+
+        .low {
+            background: #143629;
+            color: #34d399;
+        }
+
+        /* RISK PROGRESS */
+        .risk-container {
+            min-width: 130px;
+        }
+
+        .risk-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+            font-size: 12px;
+        }
+
+        .risk-track {
+            height: 7px;
+            width: 100%;
+            background: #263244;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .risk-fill {
+            height: 100%;
+            border-radius: 10px;
+            width: 0;
+        }
+
+        .risk-fill.critical { background: #ef4444; }
+        .risk-fill.high { background: #f97316; }
+        .risk-fill.medium { background: #eab308; }
+        .risk-fill.low { background: #10b981; }
+
+        .investigate-btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 7px;
+            background: #172b45;
+            color: #38bdf8;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+
+        .investigate-btn:hover {
+            background: #1e4164;
+        }
+
+        /* DISTRIBUTION */
+        .distribution {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .distribution-box {
+            background: #0b1120;
+            border: 1px solid #1f2937;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .distribution-box h3 {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 12px;
+        }
+
+        .distribution-number {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 20px;
+            color: #64748b;
+        }
+
+        .empty-state h3 {
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #475569;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1100px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .distribution {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 190px;
+                padding: 18px 10px;
+            }
+
+            .main {
+                margin-left: 190px;
+                width: calc(100% - 190px);
+                padding: 20px 12px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .distribution {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">Cyber<span>Sage</span></div>
+
+        <p class="nav-title">MAIN MENU</p>
+
+        <a href="{{ url_for('dashboard') }}" class="nav-link">Overview</a>
+        <a href="{{ url_for('threat_alerts') }}" class="nav-link">Threat Alerts</a>
+        <a href="{{ url_for('threat_severity') }}" class="nav-link">Threat Severity</a>
+        <a href="{{ url_for('ip_investigations') }}" class="nav-link">IP Investigations</a>
+        <a href="{{ url_for('ip_risk') }}" class="nav-link active">IP Risk Assessment</a>
+        <a href="{{ url_for('recommendations') }}" class="nav-link">Recommendations</a>
+        <a href="{{ url_for('security_logs') }}" class="nav-link">Security Logs</a>
+        <a href="{{ url_for('activity_timeline') }}" class="nav-link">Activity Timeline</a>
+        <a href="{{ url_for('login_analytics') }}" class="nav-link">Login Analytics</a>
+
+        <p class="nav-title">SYSTEM</p>
+        <a href="{{ url_for('upload') }}" class="nav-link">Upload Logs</a>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <div class="header">
+            <div>
+                <h1>IP Risk Assessment</h1>
+                <p>Analyze, rank, and monitor IP addresses based on detected security risks.</p>
+            </div>
+
+            <div class="status">● Risk Engine Active</div>
+        </div>
+
+        <!-- SUMMARY CARDS -->
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-label">Total IP Addresses</div>
+                <div class="card-value blue">{{ risk_reports|length }}</div>
+                <div class="card-description">Unique IPs analyzed</div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">Critical Risk</div>
+                <div class="card-value red">
+                {{ risk_reports|selectattr('risk_level', 'equalto', 'Critical')|list|length }}
+                </div>
+                <div class="card-description">Immediate attention required</div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">High Risk</div>
+                <div class="card-value orange">
+                {{ risk_reports|selectattr('risk_level', 'equalto', 'High')|list|length }}
+                </div>
+                <div class="card-description">Requires investigation</div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">Low Risk</div>
+                <div class="card-value green">
+                {{ risk_reports|selectattr('risk_level', 'equalto', 'Low')|list|length }}
+                </div>
+                <div class="card-description">Minimal detected risk</div>
+            </div>
+
+        </div>
+
+        <!-- RISK DISTRIBUTION -->
+        <section class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Risk Distribution</h2>
+                    <p>Number of IP addresses in each risk category</p>
+                </div>
+            </div>
+
+            <div class="distribution">
+
+                <div class="distribution-box">
+                    <h3>Critical Risk</h3>
+                    <div class="distribution-number red">
+                        {{ risk_reports|selectattr('risk_level', 'equalto', 'Critical')|list|length }}
+                    </div>
+                </div>
+
+                <div class="distribution-box">
+                    <h3>High Risk</h3>
+                    <div class="distribution-number orange">
+                        {{ risk_reports|selectattr('risk_level', 'equalto', 'High')|list|length }}
+                    </div>
+                </div>
+
+                <div class="distribution-box">
+                    <h3>Medium Risk</h3>
+                    <div class="distribution-number yellow">
+                        {{ risk_reports|selectattr('risk_level', 'equalto', 'Medium')|list|length }}
+                    </div>
+                </div>
+
+                <div class="distribution-box">
+                    <h3>Low Risk</h3>
+                    <div class="distribution-number green">
+                        {{ risk_reports|selectattr('risk_level', 'equalto', 'Low')|list|length }}
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- IP RISK TABLE -->
+        <section class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>IP Risk Ranking</h2>
+                    <p>IP addresses ranked according to their calculated risk scores</p>
+                </div>
+
+                <input type="text"
+                       id="searchInput"
+                       class="search-box"
+                       placeholder="Search IP address...">
+            </div>
+
+            {% if risk_reports %}
+
+            <div class="table-container">
+
+                <table id="riskTable">
+
+                    <thead>
+                        <tr>
+                            <th>IP ADDRESS</th>
+                            <th>RISK SCORE</th>
+                            <th>RISK LEVEL</th>
+                            <th>RISK INDICATOR</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for ip in risk_reports|sort(attribute='risk_score', reverse=true) %}
+
+                        <tr>
+                            <td class="ip-address">{{ ip.ip_address }}</td>
+
+                            <td>
+                                <strong>{{ ip.risk_score }}/100</strong>
+                            </td>
+
+                            <td>
+                                <span class="badge {{ ip.risk_level|lower }}">
+                                    {{ ip.risk_level }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="risk-container">
+                                    <div class="risk-info">
+                                        <span>Risk Level</span>
+                                        <span>{{ ip.risk_score }}%</span>
+                                    </div>
+
+                                    <div class="risk-track">
+                                        <div class="risk-fill {{ ip.risk_level|lower }}"
+                                             data-width="{{ ip.risk_score }}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <a class="investigate-btn"
+                                   href="{{ url_for('investigation', ip=ip.ip_address) }}">
+                                    Investigate
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+                <h3>No Risk Data Available</h3>
+                <p>Upload and analyze a security log CSV file to generate IP risk assessments.</p>
+            </div>
+
+            {% endif %}
+
+        </section>
+
+        <div class="footer">
+            CyberSage Security Analytics · IP Risk Assessment
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    // Set risk bar widths safely from data attributes
+    document.querySelectorAll(".risk-fill").forEach(function(bar) {
+        let score = parseFloat(bar.dataset.width) || 0;
+        score = Math.max(0, Math.min(score, 100));
+        bar.style.width = score + "%";
+    });
+
+    // IP search filter
+    const searchInput = document.getElementById("searchInput");
+    const tableRows = document.querySelectorAll("#riskTable tbody tr");
+
+    if (searchInput) {
+        searchInput.addEventListener("input", function() {
+            const searchValue = this.value.toLowerCase();
+
+            tableRows.forEach(function(row) {
+                const ipAddress = row.cells[0].textContent.toLowerCase();
+                row.style.display = ipAddress.includes(searchValue) ? "" : "none";
+            });
+        });
+    }
+</script>
+
+</body>
+</html>

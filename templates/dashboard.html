@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSage | Security Overview</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #0b1120;
+            color: #e2e8f0;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 245px;
+            background: #0f1726;
+            border-right: 1px solid #1e293b;
+            padding: 25px 18px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+            color: #60d9ff;
+            padding: 10px;
+            margin-bottom: 35px;
+        }
+
+        .menu-label {
+            color: #64748b;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 20px 10px 12px;
+        }
+
+        .menu-item {
+            display: block;
+            text-decoration: none;
+            color: #94a3b8;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            transition: 0.2s;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background: #172b40;
+            color: #60d9ff;
+        }
+
+        .sidebar-footer {
+            margin-top: 35px;
+            padding: 15px;
+            background: #131f30;
+            border: 1px solid #233249;
+            border-radius: 10px;
+        }
+
+        .sidebar-footer p {
+            font-size: 12px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .online {
+            color: #34d399;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .topbar p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .system-badge {
+            padding: 10px 14px;
+            border: 1px solid #1e3a56;
+            background: #102439;
+            border-radius: 8px;
+            color: #60d9ff;
+            font-size: 13px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 11px 16px;
+            background: #16a34a;
+            color: white;
+            text-decoration: none;
+            border: 1px solid #22c55e;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .download-btn:hover {
+            background: #15803d;
+            transform: translateY(-2px);
+        }
+
+        /* MESSAGES */
+        .message {
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .success-message {
+            color: #6ee7b7;
+            background: #0e2925;
+            border: 1px solid #1c5946;
+        }
+
+        .error-message {
+            color: #fda4af;
+            background: #301a25;
+            border: 1px solid #6b293b;
+        }
+
+        /* METRICS */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .metric-card {
+            background: #111b2b;
+            border: 1px solid #202f43;
+            padding: 20px;
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+
+        .metric-card:hover {
+            border-color: #31506e;
+            transform: translateY(-3px);
+        }
+
+        .metric-title {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .metric-value {
+            font-size: 29px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .metric-note {
+            color: #64748b;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .cyan { color: #60d9ff; }
+        .red { color: #fb7185; }
+        .orange { color: #fbbf24; }
+        .green { color: #34d399; }
+
+        /* PANELS */
+        .panel {
+            background: #111b2b;
+            border: 1px solid #202f43;
+            border-radius: 12px;
+            padding: 23px;
+            margin-bottom: 25px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .panel-header h2 {
+            font-size: 16px;
+        }
+
+        .panel-header span {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        /* QUICK NAVIGATION */
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .quick-card {
+            display: block;
+            background: #0b1120;
+            border: 1px solid #243247;
+            border-radius: 10px;
+            padding: 20px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-3px);
+            border-color: #60d9ff;
+            background: #101c2e;
+        }
+
+        .quick-icon {
+            font-size: 23px;
+            margin-bottom: 13px;
+        }
+
+        .quick-title {
+            color: #e2e8f0;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .quick-description {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .quick-arrow {
+            color: #60d9ff;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        /* SUMMARY */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .summary-card {
+            background: #0b1120;
+            border: 1px solid #243247;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .summary-card h3 {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .summary-card p {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        .summary-highlight {
+            color: #60d9ff;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #526176;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            .metrics {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .quick-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 850px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .main {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main {
+                padding: 16px;
+            }
+
+            .metrics,
+            .quick-grid,
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .topbar-right {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .metric-value {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">🛡 CyberSage</div>
+
+        <div class="menu-label">Security</div>
+
+        <a href="{{ url_for('dashboard') }}" class="menu-item active">▦ Overview</a>
+        <a href="{{ url_for('threat_alerts') }}" class="menu-item">◉ Threat Alerts</a>
+        <a href="{{ url_for('threat_severity') }}" class="menu-item">▥ Threat Severity</a>
+        <a href="{{ url_for('ip_investigations') }}" class="menu-item">⌕ IP Investigations</a>
+        <a href="{{ url_for('ip_risk') }}" class="menu-item">▣ IP Risk Assessment</a>
+        <a href="{{ url_for('recommendations') }}" class="menu-item">🛡 Security Recommendations</a>
+
+        <div class="menu-label">Analysis</div>
+
+        <a href="{{ url_for('security_logs') }}" class="menu-item">▤ Security Logs</a>
+        <a href="{{ url_for('activity_timeline') }}" class="menu-item">◷ Activity Timeline</a>
+        <a href="{{ url_for('login_analytics') }}" class="menu-item">▥ Login Analytics</a>
+
+        <div class="menu-label">System</div>
+
+        <a href="{{ url_for('upload') }}" class="menu-item">⬆ Upload Logs</a>
+
+        <div class="sidebar-footer">
+            <p>CyberSage Security Engine</p>
+            <div class="online">● Application Running</div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Security Overview</h1>
+                <p>Your centralized security log analysis dashboard.</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <a href="{{ url_for('download_report') }}" class="download-btn">
+                    ⬇ Download Security Report
+                </a>
+
+                <div class="system-badge">
+                    🛡 CyberSage Monitoring
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- MESSAGES -->
+        {% if success %}
+        <div class="message success-message">
+            ✓ {{ success }}
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="message error-message">
+            ⚠ {{ error }}
+        </div>
+        {% endif %}
+
+        <!-- METRICS -->
+        <section class="metrics">
+
+            <div class="metric-card">
+                <div class="metric-title">Total Security Events</div>
+                <div class="metric-value cyan">
+                    {{ total_events|default(0) }}
+                </div>
+                <div class="metric-note">Events analyzed from uploaded logs</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">Threats Detected</div>
+                <div class="metric-value red">
+                    {{ total_alerts|default(0) }}
+                </div>
+                <div class="metric-note">Alerts generated by detection engine</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">Critical Alerts</div>
+                <div class="metric-value orange">
+                    {{ critical_alerts|default(0) }}
+                </div>
+                <div class="metric-note">Require immediate attention</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">IPs Under Investigation</div>
+                <div class="metric-value green">
+                    {{ suspicious_ips|default(0) }}
+                </div>
+                <div class="metric-note">IPs identified for review</div>
+            </div>
+
+        </section>
+
+        <!-- QUICK ACCESS -->
+        <section class="panel">
+
+            <div class="panel-header">
+                <h2>Security Analysis Modules</h2>
+                <span>Quick Access</span>
+            </div>
+
+            <div class="quick-grid">
+
+                <a href="{{ url_for('threat_alerts') }}" class="quick-card">
+                    <div class="quick-icon">🚨</div>
+                    <div class="quick-title">Threat Alerts</div>
+                    <div class="quick-description">
+                        Review detected threats and suspicious login patterns.
+                    </div>
+                    <div class="quick-arrow">Open module →</div>
+                </a>
+
+                <a href="{{ url_for('threat_severity') }}" class="quick-card">
+                    <div class="quick-icon">📊</div>
+                    <div class="quick-title">Threat Severity</div>
+                    <div class="quick-description">
+                        View threats grouped by critical, high, medium and low severity.
+                    </div>
+                    <div class="quick-arrow">Open module →</div>
+                </a>
+
+                <a href="{{ url_for('ip_investigations') }}" class="quick-card">
+                    <div class="quick-icon">🔎</div>
+                    <div class="quick-title">IP Investigations</div>
+                    <div class="quick-description">
+                        Investigate suspicious IP addresses and their alerts.
+                    </div>
+                    <div class="quick-arrow">Open module →</div>
+                </a>
+
+                <a href="{{ url_for('ip_risk') }}" class="quick-card">
+                    <div class="quick-icon">⚠️</div>
+                    <div class="quick-title">IP Risk Assessment</div>
+            <div class="quick-description">
+                        Analyze risk scores assigned to IP addresses.
+                    </div>
+                    <div class="quick-arrow">Open module →</div>
+                </a>
+
+                <a href="{{ url_for('recommendations') }}" class="quick-card">
+                    <div class="quick-icon">🛡️</div>
+                    <div class="quick-title">Security Recommendations</div>
+                    <div class="quick-description">
+                        Get security actions based on detected activity.
+                    </div>
+                    <div class="quick-arrow">Open module →</div>
+                </a>
+
+                <a href="{{ url_for('security_logs') }}" class="quick-card">
+                    <div class="quick-icon">📁</div>
+                    <div class="quick-title">Security Logs</div>
+                    <div class="quick-description">
+                        Explore uploaded login records and filter events.
+                    </div>
+                    <div class="quick-arrow">Open module →</div>
+                </a>
+
+                <a href="{{ url_for('activity_timeline') }}" class="quick-card">
+                    <div class="quick-icon">🕒</div>
+                    <div class="quick-title">Activity Timeline</div>
+                    <div class="quick-description">
+                        View security activity in chronological order.
+                    </div>
+            <div class="quick-arrow">Open module →</div>
+                </a>
+
+                <a href="{{ url_for('login_analytics') }}" class="quick-card">
+                    <div class="quick-icon">📈</div>
+                    <div class="quick-title">Login Analytics</div>
+                    <div class="quick-description">
+                        Analyze successful and failed login statistics.
+                    </div>
+                    <div class="quick-arrow">Open module →</div>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- SUMMARY -->
+        <section class="panel">
+
+            <div class="panel-header">
+                <h2>System Summary</h2>
+                <span>Current Analysis</span>
+            </div>
+
+            <div class="summary-grid">
+
+                <div class="summary-card">
+                    <h3 class="cyan">🛡 Security Engine</h3>
+                    <p>
+                        CyberSage analyzes uploaded security logs, identifies
+                        suspicious login activity, detects possible brute-force
+                        attempts and evaluates IP risk levels.
+                    </p>
+                </div>
+
+                <div class="summary-card">
+                    <h3 class="green">📡 Analysis Status</h3>
+                    <p>
+                        {% if total_events|default(0) > 0 %}
+                            <span class="summary-highlight">Analysis completed.</span>
+                            {{ total_events }} log records processed.
+                        {% else %}
+                            <span class="summary-highlight">Waiting for log data.</span>
+                            Upload a CSV file to begin security analysis.
+                        {% endif %}
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            CyberSage · Security Log Analysis & Threat Investigation
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSage | Upload Logs</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #080d18;
+            color: #e5edf7;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            height: 65px;
+            padding: 0 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1c2b40;
+            background: #0c1422;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+            color: #48c6ef;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            color: #aab8cc;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .nav-link:hover {
+            color: #48c6ef;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 20px 20px;
+        }
+
+        /* HEADING */
+        .heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .tag {
+            color: #48c6ef;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .heading h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #8fa3bb;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* TWO COLUMN LAYOUT */
+        .upload-layout {
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        /* UPLOAD CARD */
+        .upload-card {
+            padding: 25px;
+            background: #101b2b;
+            border: 1px solid #1e3048;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* UPLOAD BOX */
+        .upload-box {
+            border: 2px dashed #31506e;
+            border-radius: 12px;
+            padding: 28px 15px;
+            text-align: center;
+            background: #0c1625;
+            transition: 0.3s;
+        }
+
+        .upload-box:hover {
+            border-color: #48c6ef;
+            background: #102033;
+        }
+
+        .upload-icon {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .upload-box h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .upload-box p {
+            font-size: 12px;
+            color: #8fa3bb;
+            margin-bottom: 18px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .choose-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 7px;
+            background: #173651;
+            color: #59c9f0;
+            border: 1px solid #285677;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .choose-btn:hover {
+            background: #204966;
+        }
+
+        .file-name {
+            margin-top: 15px;
+            color: #48c6ef;
+            font-size: 12px;
+            word-break: break-word;
+        }
+
+        /* FILE INFORMATION */
+        .file-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 15px;
+            color: #8094ac;
+            font-size: 11px;
+        }
+
+        /* ANALYZE BUTTON */
+        .analyze-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #168bb5, #35b8dc);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(53, 184, 220, 0.2);
+        }
+
+        .analyze-btn:disabled {
+            background: #26384c;
+            color: #71849a;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* REQUIREMENTS CARD - RIGHT SIDE */
+        .requirements {
+            padding: 28px;
+            background: #0d1726;
+            border: 1px solid #1b2b40;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .requirements h4 {
+            margin-bottom: 20px;
+            font-size: 17px;
+            color: #e0eaf5;
+        }
+
+        .requirement-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .requirement-icon {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 8px;
+            background: #142b40;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #48c6ef;
+            font-size: 14px;
+        }
+
+        .requirement-text {
+            font-size: 12px;
+            color: #91a5bc;
+            line-height: 1.7;
+        }
+
+        .requirement-text strong {
+            color: #d5e2f0;
+        }
+
+        .requirements-divider {
+            border: none;
+            border-top: 1px solid #1e3048;
+            margin: 8px 0 18px;
+        }
+
+        .requirements-note {
+            background: #102237;
+            border: 1px solid #1c3a55;
+            border-radius: 8px;
+            padding: 14px;
+            color: #48c6ef;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 18px;
+            color: #60748b;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+
+            .container {
+                padding: 30px 18px;
+            }
+
+            .heading {
+                margin-bottom: 25px;
+            }
+
+            .heading h1 {
+                font-size: 28px;
+            }
+
+            .upload-layout {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .upload-card {
+                padding: 20px;
+            }
+
+            .requirements {
+                padding: 22px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .navbar {
+                padding: 0 5%;
+                height: 60px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .nav-link {
+                font-size: 12px;
+            }
+
+            .heading h1 {
+                font-size: 25px;
+            }
+
+            .heading p {
+                font-size: 12px;
+            }
+
+            .upload-box {
+                padding: 25px 12px;
+            }
+
+            .file-info {
+                flex-direction: column;
+                gap: 7px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">CyberSage</div>
+        <a href="/" class="nav-link">← Back to Home</a>
+    </nav>
+
+    <!-- Main Upload Section -->
+    <main class="container">
+
+        <!-- Heading -->
+        <div class="heading">
+            <div class="tag">Security Intelligence Platform</div>
+
+            <h1>Analyze Your Security Logs</h1>
+
+            <p>
+                Upload your security log file to detect suspicious login activity,
+                investigate IP addresses and assess potential security risks.
+            </p>
+        </div>
+
+        <!-- Two Column Layout -->
+        <div class="upload-layout">
+
+            <!-- LEFT SIDE: UPLOAD -->
+            <div class="upload-card">
+
+                <form action="{{ url_for('analyze') }}" method="POST" enctype="multipart/form-data">
+
+                    <!-- Upload Box -->
+                    <div class="upload-box">
+
+                        <div class="upload-icon">📂</div>
+
+                        <h3>Upload Security Log File</h3>
+
+                        <p>Select your CSV file to begin security analysis.</p>
+
+                        <label for="file" class="choose-btn">
+                            Choose CSV File
+                        </label>
+
+                        <input
+                            type="file"
+                            name="file"
+                            id="file"
+                            class="file-input"
+                            accept=".csv"
+                            required
+                        >
+
+                        <div class="file-name" id="fileName">
+                            No file selected
+                        </div>
+
+                    </div>
+
+                    <!-- File Information -->
+                    <div class="file-info">
+                        <span>Supported format: CSV</span>
+                        <span>Maximum file size: 5 MB</span>
+                    </div>
+
+                    <!-- Analyze Button -->
+                    <button type="submit" class="analyze-btn" id="analyzeBtn" disabled>
+                        Analyze Security Logs →
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- RIGHT SIDE: FILE REQUIREMENTS -->
+            <div class="requirements">
+
+                <h4>📋 File Requirements</h4>
+
+                <div class="requirement-item">
+                    <div class="requirement-icon">📄</div>
+                    <div class="requirement-text">
+                        <strong>CSV Format</strong><br>
+                        Upload your security logs as a CSV file.
+                    </div>
+                </div>
+
+                <div class="requirement-item">
+                    <div class="requirement-icon">🔑</div>
+                    <div class="requirement-text">
+                        <strong>Required Columns</strong><br>
+                        ip_address and status must be present.
+                    </div>
+                </div>
+
+                <div class="requirement-item">
+                    <div class="requirement-icon">🛡️</div>
+                    <div class="requirement-text">
+                        <strong>Login Status</strong><br>
+                        Status values must be success or failed.
+                    </div>
+                </div>
+
+                <div class="requirement-item">
+                    <div class="requirement-icon">📦</div>
+                    <div class="requirement-text">
+                        <strong>File Size</strong><br>
+                        Maximum upload size is 5 MB.
+                    </div>
+                </div>
+
+                <hr class="requirements-divider">
+
+                <div class="requirements-note">
+                    🛡️ Your file will be processed to identify
+                    suspicious login patterns, analyze IP addresses
+                    and calculate security risk scores.
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        CyberSage Security Intelligence Platform
+    </footer>
+
+    <!-- File Selection Script -->
+    <script>
+
+        const fileInput = document.getElementById("file");
+        const fileName = document.getElementById("fileName");
+        const analyzeBtn = document.getElementById("analyzeBtn");
+
+        fileInput.addEventListener("change", function () {
+
+            if (this.files.length > 0) {
+
+                const file = this.files[0];
+
+                fileName.textContent = "Selected: " + file.name;
+                analyzeBtn.disabled = false;
+
+            } else {
+
+                fileName.textContent = "No file selected";
+                analyzeBtn.disabled = true;
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
